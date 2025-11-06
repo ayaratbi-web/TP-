@@ -1,0 +1,66 @@
+#include <stdio.h>
+
+// ----------------------------
+// Fonction pour calculer le PGCD (Algorithme d'Euclide)
+// ----------------------------
+int pgcd(int a, int b) {
+    if (b == 0)
+        return a;
+    else
+        return pgcd(b, a % b);
+}
+
+// ----------------------------
+// Algorithme d’Euclide étendu
+// Retourne d = pgcd(a, b) et trouve x0, y0 tels que a*x0 + b*y0 = d
+// ----------------------------
+int euclide_etendu(int a, int b, int *x, int *y) {
+    if (b == 0) {
+        *x = 1;
+        *y = 0;
+        return a;
+    }
+
+    int x1, y1;
+    int d = euclide_etendu(b, a % b, &x1, &y1);
+
+    *x = y1;
+    *y = x1 - (a / b) * y1;
+
+    return d;
+}
+
+// ----------------------------
+// Programme principal
+// ----------------------------
+int main() {
+    int a, b, c;
+    int d, x0, y0;
+    int xp, yp;
+    int alpha, beta;
+
+    // --- Interaction avec l’utilisateur ---
+    printf("=== Resolution de l'equation ax + by = c ===\n");
+    printf("Entrer a, b et c : ");
+    scanf("%d %d %d", &a, &b, &c);
+
+    // --- Étape 1 : Vérifier existence des solutions ---
+    d = pgcd(a, b);
+
+    printf("\nPGCD(%d, %d) = %d\n", a, b, d);
+
+    if (c % d != 0) {
+        printf("Aucune solution entiere car %d ne divise pas %d.\n", d, c);
+        return 0;
+    }
+
+    // --- Étape 2 : Trouver une solution particulière ---
+    euclide_etendu(a, b, &x0, &y0);
+
+    // multiplier par c/d pour obtenir une solution particulière
+    xp = x0 * (c / d);
+    yp = y0 * (c / d);
+
+    printf("\nUne solution particuliere est : (x, y) = (%d, %d)\n", xp, yp);
+
+    // --- Étape 3 : Écrire la solution générale ---
