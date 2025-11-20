@@ -12,7 +12,7 @@ int pgcd(int a, int b) {
 
 // ----------------------------
 // Algorithme d’Euclide étendu
-// Retourne d = pgcd(a, b) et trouve x0, y0 tels que a*x0 + b*y0 = d
+// Retourne d = pgcd(a, b) et trouve x, y tels que : a*x + b*y = d
 // ----------------------------
 int euclide_etendu(int a, int b, int *x, int *y) {
     if (b == 0) {
@@ -39,14 +39,12 @@ int main() {
     int xp, yp;
     int alpha, beta;
 
-    // --- Interaction avec l’utilisateur ---
     printf("=== Resolution de l'equation ax + by = c ===\n");
     printf("Entrer a, b et c : ");
     scanf("%d %d %d", &a, &b, &c);
 
-    // --- Étape 1 : Vérifier existence des solutions ---
+    // --- Étape 1 : Vérifier existence solution ---
     d = pgcd(a, b);
-
     printf("\nPGCD(%d, %d) = %d\n", a, b, d);
 
     if (c % d != 0) {
@@ -54,13 +52,19 @@ int main() {
         return 0;
     }
 
-    // --- Étape 2 : Trouver une solution particulière ---
+    // --- Étape 2 : Trouver solution particulière ---
     euclide_etendu(a, b, &x0, &y0);
 
-    // multiplier par c/d pour obtenir une solution particulière
     xp = x0 * (c / d);
     yp = y0 * (c / d);
 
     printf("\nUne solution particuliere est : (x, y) = (%d, %d)\n", xp, yp);
 
-    // --- Étape 3 : Écrire la solution générale ---
+    // --- Étape 3 : Solution générale ---
+    printf("\nLa solution generale est :\n");
+    printf("x = %d + %d*k\n",   xp,  b / d);
+    printf("y = %d - %d*k\n",   yp,  a / d);
+    printf("pour tout entier k.\n");
+
+    return 0;
+}
